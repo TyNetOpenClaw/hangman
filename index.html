@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman – Wordle Word of the Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>🎯 Hangman</h1>
+    <p class="subtitle">Wordle word of the day &mdash; <span id="date-display"></span></p>
+
+    <div id="hangman-container">
+      <svg id="hangman-svg" viewBox="0 0 200 250" width="200" height="250">
+        <!-- gallows -->
+        <line x1="20" y1="230" x2="180" y2="230" stroke="#333" stroke-width="4"/>
+        <line x1="60" y1="230" x2="60" y2="20" stroke="#333" stroke-width="4"/>
+        <line x1="60" y1="20" x2="140" y2="20" stroke="#333" stroke-width="4"/>
+        <line x1="140" y1="20" x2="140" y2="50" stroke="#333" stroke-width="4"/>
+        <!-- head -->
+        <circle id="part-0" cx="140" cy="70" r="20" stroke="#333" stroke-width="3" fill="none" style="display:none"/>
+        <!-- body -->
+        <line id="part-1" x1="140" y1="90" x2="140" y2="150" stroke="#333" stroke-width="3" style="display:none"/>
+        <!-- left arm -->
+        <line id="part-2" x1="140" y1="110" x2="110" y2="140" stroke="#333" stroke-width="3" style="display:none"/>
+        <!-- right arm -->
+        <line id="part-3" x1="140" y1="110" x2="170" y2="140" stroke="#333" stroke-width="3" style="display:none"/>
+        <!-- left leg -->
+        <line id="part-4" x1="140" y1="150" x2="110" y2="190" stroke="#333" stroke-width="3" style="display:none"/>
+        <!-- right leg -->
+        <line id="part-5" x1="140" y1="150" x2="170" y2="190" stroke="#333" stroke-width="3" style="display:none"/>
+      </svg>
+    </div>
+
+    <div id="word-display"></div>
+    <p id="message"></p>
+    <p id="wrong-count">Wrong guesses: 0 / 6</p>
+
+    <div id="keyboard"></div>
+
+    <button id="hint-btn" onclick="showHint()">💡 Hint</button>
+    <button id="new-game-btn" onclick="initGame()" style="display:none">🔄 Play Again</button>
+
+    <div id="hint-box" style="display:none"></div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
